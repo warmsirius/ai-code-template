@@ -1,0 +1,11 @@
+# 生成项目时平铺到项目根
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+dist/
+.env
+.env.*
+!.env.example
+!.env.*.example

@@ -1,0 +1,3 @@
+# staging 环境非密配置（与 prod 同形态，仅数据源不同）
+debug: false
+log_level: INFO

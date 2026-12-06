@@ -1,0 +1,16 @@
+# 门禁② test→staging：集成/回归测试 + 依赖漏洞扫描 + QA 审批
+# TODO 定技术栈后补齐具体命令
+name: promote-staging
+on:
+  workflow_dispatch:   # 手动触发，配合 environment 审批规则
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    environment: staging   # 审批人：QA
+    steps:
+      - uses: actions/checkout@v4
+      # - name: 集成/回归测试 (tests/integration/)
+      # - name: 依赖漏洞扫描
+      # - name: 敏感信息扫描
+      # - name: 部署 staging

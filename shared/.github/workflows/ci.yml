@@ -1,0 +1,15 @@
+# 门禁① dev→test：合并到主干触发
+# TODO 定技术栈后补齐各步骤具体命令（lint / 类型检查 / 单测 / 构建工具）
+name: ci
+on:
+  push:
+    branches: [main]
+
+jobs:
+  quality-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # - name: Lint + 类型检查
+      # - name: 单元测试 (tests/unit/)，覆盖率不低于阈值
+      # - name: 构建，产出可部署发布件

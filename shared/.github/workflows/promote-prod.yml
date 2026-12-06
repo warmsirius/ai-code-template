@@ -1,0 +1,16 @@
+# 门禁③ staging→prod：上线检查单 + 双人审批 + 回滚确认
+# 只允许部署 staging 验证过的同一 commit，禁止跳级
+name: promote-prod
+on:
+  workflow_dispatch:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    environment: production   # 审批规则：双人批准 + 发布窗口
+    steps:
+      - uses: actions/checkout@v4
+      # - name: 端到端测试 (tests/e2e/)
+      # - name: 确认 docs/release-checklist.md 已逐项通过
+      # - name: 确认回滚命令就绪
+      # - name: 部署 prod

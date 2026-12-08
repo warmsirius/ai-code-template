@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from controllers import api_router
 from core.config import get_settings
 from core.healthz import router as healthz_router
 
@@ -22,6 +23,7 @@ def create_app() -> FastAPI:
 
     app = FastAPI(title=settings.project_name, debug=settings.debug, lifespan=lifespan)
     app.include_router(healthz_router, prefix=f"/{settings.project_name}")
+    app.include_router(api_router, prefix=f"/{settings.project_name}")
     return app
 
 

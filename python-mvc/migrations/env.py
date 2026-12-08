@@ -5,14 +5,14 @@ import os
 from alembic import context
 from sqlalchemy import engine_from_config
 
+# 导入 models 包完成全部 ORM 模型注册；新增模型后确认可被此 import 触达
+from models import Base
+
 config = context.config
 if app_db_url := os.environ.get("APP_DATABASE_URL"):
     config.set_main_option("sqlalchemy.url", app_db_url)
 
-# TODO: 引入 ORM 模型元数据后替换 None（MVC：src/models）
-#   from models.base import Base
-#   target_metadata = Base.metadata
-target_metadata = None
+target_metadata = Base.metadata
 
 
 def run_migrations_offline() -> None:

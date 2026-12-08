@@ -1,0 +1,1 @@
+from domain.repositories.item_repository import ItemRepository as ItemRepository

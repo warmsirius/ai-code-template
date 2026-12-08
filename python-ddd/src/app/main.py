@@ -6,10 +6,12 @@ from fastapi import Depends, FastAPI
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
-from application.use_cases.item_use_cases import ItemUseCases
-from infrastructure.persistence.item_repository import SqlAlchemyItemRepository
+from application.use_cases.sample_item_use_cases import SampleItemUseCases
+from infrastructure.persistence.sample_item_repository import (
+    SqlAlchemySampleItemRepository,
+)
 from interfaces.api.health import make_health_router
-from interfaces.api.item import make_item_router
+from interfaces.api.sample_item import make_sample_item_router
 from shared.config import get_settings
 
 # 与 make dev / uvicorn 默认端口一致；改端口时同步 Makefile
@@ -41,13 +43,16 @@ def create_app() -> FastAPI:
         finally:
             db.close()
 
-    def get_item_use_cases(db: Annotated[Session, Depends(get_db)]) -> ItemUseCases:
-        return ItemUseCases(SqlAlchemyItemRepository(db))
+    def get_sample_item_use_cases(
+        db: Annotated[Session, Depends(get_db)],
+    ) -> SampleItemUseCases:
+        return SampleItemUseCases(SqlAlchemySampleItemRepository(db))
 
     app = FastAPI(title=settings.project_name, debug=settings.debug, lifespan=lifespan)
     app.include_router(make_health_router(engine), prefix=f"/{settings.project_name}")
     app.include_router(
-        make_item_router(get_item_use_cases), prefix=f"/{settings.project_name}"
+        make_sample_item_router(get_sample_item_use_cases),
+        prefix=f"/{settings.project_name}",
     )
     return app
 

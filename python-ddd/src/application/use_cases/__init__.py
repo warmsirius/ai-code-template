@@ -1,1 +1,3 @@
-from application.use_cases.item_use_cases import ItemUseCases as ItemUseCases
+from application.use_cases.sample_item_use_cases import (
+    SampleItemUseCases as SampleItemUseCases,
+)

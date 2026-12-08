@@ -1,27 +1,30 @@
 from dataclasses import dataclass
 
-from domain.entities.item import Item
-from domain.repositories.item_repository import ItemRepository
+from domain.entities.sample_item import SampleItem
+from domain.repositories.sample_item_repository import SampleItemRepository
 
 
 @dataclass
-class ItemUseCases:
-    """应用层示例（可删）：业务动作只依赖仓储接口；规模变大可按动作拆独立用例类。"""
+class SampleItemUseCases:
+    """示例用例（sample 前缀标识，可整组删除）：业务动作只依赖仓储接口。
 
-    repository: ItemRepository
+    规模变大可按动作拆成独立用例类。
+    """
 
-    def create(self, name: str, price_cents: int = 0) -> Item:
-        return self.repository.add(Item(name=name, price_cents=price_cents))
+    repository: SampleItemRepository
 
-    def get(self, item_id: int) -> Item | None:
+    def create(self, name: str, price_cents: int = 0) -> SampleItem:
+        return self.repository.add(SampleItem(name=name, price_cents=price_cents))
+
+    def get(self, item_id: int) -> SampleItem | None:
         return self.repository.get(item_id)
 
-    def list(self) -> list[Item]:
+    def list(self) -> list[SampleItem]:
         return self.repository.list()
 
     def update(
         self, item_id: int, *, name: str | None = None, price_cents: int | None = None
-    ) -> Item | None:
+    ) -> SampleItem | None:
         item = self.repository.get(item_id)
         if item is None:
             return None

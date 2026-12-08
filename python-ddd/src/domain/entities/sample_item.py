@@ -5,8 +5,8 @@ _NAME_MAX = 200
 
 
 @dataclass
-class Item:
-    """领域实体（可删）：零框架依赖，不变式在校验方法中集中维护。"""
+class SampleItem:
+    """示例实体（sample 前缀标识，可整组删除）：零框架依赖，不变式集中校验。"""
 
     id: int | None = None
     name: str = ""

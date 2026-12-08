@@ -6,10 +6,10 @@ from sqlalchemy.orm import Mapped, mapped_column
 from infrastructure.persistence.base import Base
 
 
-class ItemModel(Base):
-    """持久化模型（可删）：基础设施细节，与领域实体 Item 一一映射。"""
+class SampleItemModel(Base):
+    """持久化模型（sample 前缀标识，可整组删除）：与领域实体 SampleItem 一一映射。"""
 
-    __tablename__ = "items"
+    __tablename__ = "sample_items"
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(200))

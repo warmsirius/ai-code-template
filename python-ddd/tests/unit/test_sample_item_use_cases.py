@@ -1,29 +1,29 @@
 import pytest
 
-from application.use_cases.item_use_cases import ItemUseCases
-from domain.entities.item import Item
+from application.use_cases.sample_item_use_cases import SampleItemUseCases
+from domain.entities.sample_item import SampleItem
 
 
-class InMemoryItemRepository:
+class InMemorySampleItemRepository:
     """领域仓储接口的内存假件：应用/领域层单测无需数据库。"""
 
     def __init__(self) -> None:
-        self._items: dict[int, Item] = {}
+        self._items: dict[int, SampleItem] = {}
         self._next_id = 1
 
-    def add(self, item: Item) -> Item:
+    def add(self, item: SampleItem) -> SampleItem:
         item.id = self._next_id
         self._next_id += 1
         self._items[item.id] = item
         return item
 
-    def get(self, item_id: int) -> Item | None:
+    def get(self, item_id: int) -> SampleItem | None:
         return self._items.get(item_id)
 
-    def list(self) -> list[Item]:
+    def list(self) -> list[SampleItem]:
         return list(self._items.values())
 
-    def update(self, item: Item) -> Item | None:
+    def update(self, item: SampleItem) -> SampleItem | None:
         if item.id not in self._items:
             return None
         self._items[item.id] = item
@@ -34,8 +34,8 @@ class InMemoryItemRepository:
 
 
 @pytest.fixture()
-def use_cases() -> ItemUseCases:
-    return ItemUseCases(InMemoryItemRepository())
+def use_cases() -> SampleItemUseCases:
+    return SampleItemUseCases(InMemorySampleItemRepository())
 
 
 def test_create_get_list(use_cases):
@@ -59,6 +59,6 @@ def test_update_and_delete(use_cases):
 
 def test_entity_invariants():
     with pytest.raises(ValueError):
-        Item(name="")
+        SampleItem(name="")
     with pytest.raises(ValueError):
-        Item(name="x", price_cents=-1)
+        SampleItem(name="x", price_cents=-1)

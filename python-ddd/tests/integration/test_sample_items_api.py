@@ -21,29 +21,31 @@ def client(tmp_path, monkeypatch):
     return TestClient(create_app())
 
 
-def test_items_crud_roundtrip(client):
-    r = client.post(f"/{PROJECT}/items", json={"name": "苹果", "price_cents": 300})
+def test_sample_items_crud_roundtrip(client):
+    payload = {"name": "苹果", "price_cents": 300}
+    r = client.post(f"/{PROJECT}/sample-items", json=payload)
     assert r.status_code == 201
     item = r.json()
     assert item["name"] == "苹果"
     assert item["price_cents"] == 300
 
-    r = client.get(f"/{PROJECT}/items/{item['id']}")
-    assert r.status_code == 200
+    url = f"/{PROJECT}/sample-items/{item['id']}"
 
-    r = client.patch(f"/{PROJECT}/items/{item['id']}", json={"price_cents": 500})
+    assert client.get(url).status_code == 200
+
+    r = client.patch(url, json={"price_cents": 500})
     assert r.json()["price_cents"] == 500
     assert r.json()["name"] == "苹果"
 
-    assert len(client.get(f"/{PROJECT}/items").json()) == 1
+    assert len(client.get(f"/{PROJECT}/sample-items").json()) == 1
 
-    assert client.delete(f"/{PROJECT}/items/{item['id']}").status_code == 204
-    assert client.get(f"/{PROJECT}/items/{item['id']}").status_code == 404
-    r = client.patch(f"/{PROJECT}/items/{item['id']}", json={"name": "梨"})
+    assert client.delete(url).status_code == 204
+    assert client.get(url).status_code == 404
+    r = client.patch(url, json={"name": "梨"})
     assert r.status_code == 404
 
 
-def test_items_validation(client):
-    assert client.post(f"/{PROJECT}/items", json={"name": ""}).status_code == 422
-    r = client.post(f"/{PROJECT}/items", json={"name": "x", "price_cents": -1})
+def test_sample_items_validation(client):
+    assert client.post(f"/{PROJECT}/sample-items", json={"name": ""}).status_code == 422
+    r = client.post(f"/{PROJECT}/sample-items", json={"name": "x", "price_cents": -1})
     assert r.status_code == 422

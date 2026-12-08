@@ -1,2 +1,4 @@
 from infrastructure.persistence.base import Base as Base
-from infrastructure.persistence.item_model import ItemModel as ItemModel
+from infrastructure.persistence.sample_item_model import (
+    SampleItemModel as SampleItemModel,
+)

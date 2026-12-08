@@ -1,1 +1,1 @@
-from domain.entities.item import Item as Item
+from domain.entities.sample_item import SampleItem as SampleItem

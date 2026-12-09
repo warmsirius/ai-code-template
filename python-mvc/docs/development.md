@@ -91,7 +91,7 @@ staging 已执行过发布线迁移则 `make migrate-prod-rollback`。
     make lint            # ruff + mypy，合并主干前必绿
     make test            # 单测 + 覆盖率 ≥80%
     make integration     # 集成测试（sqlite，不需要真实 PG）
-    make e2e             # 端到端（tests/e2e）
+    make e2e             # 端到端：真实服务 + 真实 PG（先 make db-up && make migrate）
     make audit           # 依赖漏洞扫描（需联网）
 
 层级流转规则见 `promotion.md`；上线检查单见 `release-checklist.md`。

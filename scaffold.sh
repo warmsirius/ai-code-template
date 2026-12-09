@@ -30,8 +30,10 @@ rsync -a \
   --exclude '.coverage' --exclude 'dist' --exclude 'logs' \
   "$ROOT/$TEMPLATE/" "$DEST/"
 
-# ② 平铺 shared/（Makefile 已在模板根，随 ① 复制；注意隐藏文件 .gitignore）
-cp -R "$ROOT/shared/docs" "$DEST/docs"
+# ② 平铺 shared/（Makefile 与模板专属 docs/development.md 已随 ① 复制）
+# 注意：$DEST/docs 此时已存在（模板自带），必须拷内容而非整目录，否则会嵌套成 docs/docs
+mkdir -p "$DEST/docs"
+cp "$ROOT"/shared/docs/*.md "$DEST/docs/"
 cp -R "$ROOT/shared/deploy" "$DEST/deploy"
 cp "$ROOT/shared/.gitignore" "$DEST/.gitignore"
 

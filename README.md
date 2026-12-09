@@ -8,11 +8,11 @@
 shared/                                # 共享层：生成项目时平铺到项目根
 ├── docs/promotion.md                  #   层级流转规则（dev→test→staging→prod 与门禁）
 ├── docs/release-checklist.md          #   上线标准检查单（门禁③的实体）
-├── docs/development.md                #   开发指南（起环境 / 新增功能五步走）
 ├── deploy/{dev,test,staging,prod}/    #   部署参数占位（密钥一律走环境变量）
 └── .gitignore                         #   生成项目的 gitignore
 
 python-mvc/                            # 模板一：MVC 分层
+├── docs/development.md                #   MVC 开发指南（起环境/新增功能/删示例）
 ├── src/{app,controllers,services,models,schemas,core}
 ├── tests/{unit,integration,e2e}      #   三级测试目录绑定三道门禁
 ├── migrations/                        #   Alembic（部署工件，与 src/tests 平级）
@@ -21,6 +21,7 @@ python-mvc/                            # 模板一：MVC 分层
 └── pyproject.toml
 
 python-ddd/                            # 模板二：DDD 分层，结构同上
+├── docs/development.md                #   DDD 开发指南（分层装配与文件清单）
 └── 仅 src/ 分层不同：domain/application/infrastructure/interfaces + app 组合根
 ```
 

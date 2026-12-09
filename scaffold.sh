@@ -53,10 +53,13 @@ cat > "$DEST/README.md" <<EOF
 
     cp .env.example .env
     uv sync
-    make dev        # 本地启动；/readyz 与业务查询需要 PostgreSQL
+    make db-up      # 一键起本地 PostgreSQL（compose.yaml；本机已装 PG 可跳过）
+    make migrate    # 建表
+    make dev
 
 ## 规则文档
 
+- 开发指南（如何新增功能）：docs/development.md
 - 层级流转与门禁：docs/promotion.md
 - 上线标准检查单：docs/release-checklist.md
 EOF
@@ -69,4 +72,4 @@ echo "下一步:"
 echo "  cd $DEST"
 echo "  cp .env.example .env"
 echo "  uv sync && make lint && make test"
-echo "  make dev"
+echo "  make db-up && make migrate && make dev   # 本机已有 PG 则改 .env 后直接 migrate"

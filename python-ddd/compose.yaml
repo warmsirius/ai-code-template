@@ -1,0 +1,22 @@
+# 本地开发数据库：make db-up 起一个 PostgreSQL，数据落在具名卷（make db-reset 清空）
+# postgres/postgres 仅为本地开发占位凭据，真实环境一律平台注入
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: app_dev
+    ports:
+      # 本机 5432 被占用时：.env 设 PG_PORT=5433 并同步 .env 里连接串端口
+      - "${PG_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
+volumes:
+  pgdata:

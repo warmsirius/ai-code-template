@@ -1,10 +1,19 @@
 # 门禁统一入口：本地直接执行（当前 CI 方案 = 本地命令 + 人工按检查单确认）
 # 前提：已安装 uv（https://docs.astral.sh/uv/）
 
-.PHONY: dev lint test integration e2e audit build migrate migrate-rollback deploy
+.PHONY: dev lint test integration e2e audit build migrate migrate-rollback deploy db-up db-down db-reset
 
 dev:              ## 本地启动（热重载）
 	uv run uvicorn --app-dir src app.main:app --reload
+
+db-up:            ## 一键起本地开发数据库（docker compose，数据在具名卷）
+	docker compose up -d
+
+db-down:          ## 停本地开发数据库（容器移除、数据卷保留）
+	docker compose down
+
+db-reset:         ## 连数据卷一起清空本地开发数据库
+	docker compose down -v
 
 lint:             ## 门禁① lint + 类型检查
 	uv run ruff check src tests

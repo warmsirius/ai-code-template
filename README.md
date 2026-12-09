@@ -8,6 +8,7 @@
 shared/                                # 共享层：生成项目时平铺到项目根
 ├── docs/promotion.md                  #   层级流转规则（dev→test→staging→prod 与门禁）
 ├── docs/release-checklist.md          #   上线标准检查单（门禁③的实体）
+├── docs/development.md                #   开发指南（起环境 / 新增功能五步走）
 ├── deploy/{dev,test,staging,prod}/    #   部署参数占位（密钥一律走环境变量）
 └── .gitignore                         #   生成项目的 gitignore
 
@@ -30,7 +31,9 @@ python-ddd/                            # 模板二：DDD 分层，结构同上
 cd my-service
 cp .env.example .env
 uv sync
-make dev                                # /readyz 与业务查询需要本地 PostgreSQL
+make db-up                              # 一键起本地 PostgreSQL（本机已装可跳过）
+make migrate
+make dev
 ```
 
 生成项目 = 所选模板 + shared/ 平铺 + 项目身份改写（pyproject / PROJECT_NAME / README）+ 独立 git 仓库。

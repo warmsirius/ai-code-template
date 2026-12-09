@@ -1,7 +1,7 @@
 """统一错误约定（HTTP 侧）：把 AppError / HTTP / 校验 / 未捕获异常转成同构响应。
 
-所有错误响应同构：{"code": 机器可读码, "message": 人读信息, "detail": 附带细节}。
-422 保留字段级错误在 detail；未捕获异常一律 500 + 记栈，不外泄内部信息。
+所有错误响应同构：{"code": 机器可读码, "msg": 人读信息, "data": 附带细节}。
+422 保留字段级错误在 data；未捕获异常一律 500 + 记栈，不外泄内部信息。
 注意：debug=True（dev）时框架对 500 优先返回调试页，统一结构只在 debug=False 生效。
 """
 
@@ -28,7 +28,7 @@ def register_error_handlers(app: FastAPI) -> None:
     async def app_error_handler(_: Request, exc: AppError) -> JSONResponse:
         return JSONResponse(
             status_code=exc.status_code,
-            content={"code": exc.code, "message": exc.message, "detail": None},
+            content={"code": exc.code, "msg": exc.message, "data": None},
         )
 
     @app.exception_handler(StarletteHTTPException)
@@ -39,8 +39,8 @@ def register_error_handlers(app: FastAPI) -> None:
             status_code=exc.status_code,
             content={
                 "code": _HTTP_CODES.get(exc.status_code, "http_error"),
-                "message": str(exc.detail),
-                "detail": None,
+                "msg": str(exc.detail),
+                "data": None,
             },
         )
 
@@ -52,8 +52,8 @@ def register_error_handlers(app: FastAPI) -> None:
             status_code=422,
             content={
                 "code": "validation_error",
-                "message": "invalid request",
-                "detail": jsonable_encoder(exc.errors()),
+                "msg": "invalid request",
+                "data": jsonable_encoder(exc.errors()),
             },
         )
 
@@ -64,7 +64,7 @@ def register_error_handlers(app: FastAPI) -> None:
             status_code=500,
             content={
                 "code": "internal_error",
-                "message": "internal server error",
-                "detail": None,
+                "msg": "internal server error",
+                "data": None,
             },
         )

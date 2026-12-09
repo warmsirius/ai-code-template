@@ -56,8 +56,8 @@ def test_http_404_uses_uniform_shape(client):
     assert r.status_code == 404
     body = r.json()
     assert body["code"] == "not_found"
-    assert body["message"] == "item not found"
-    assert body["detail"] is None
+    assert body["msg"] == "item not found"
+    assert body["data"] is None
 
 
 def test_sample_items_validation(client):
@@ -65,8 +65,8 @@ def test_sample_items_validation(client):
     assert r.status_code == 422
     body = r.json()
     assert body["code"] == "validation_error"
-    assert body["message"] == "invalid request"
-    assert body["detail"]
+    assert body["msg"] == "invalid request"
+    assert body["data"]
     r = client.post(f"/{PROJECT}/sample-items", json={"name": "x", "price_cents": -1})
     assert r.status_code == 422
 
@@ -83,8 +83,8 @@ def test_app_error_maps_to_uniform_response(client, monkeypatch):
     assert r.status_code == 400
     assert r.json() == {
         "code": "demo_error",
-        "message": "演示业务错误",
-        "detail": None,
+        "msg": "演示业务错误",
+        "data": None,
     }
 
 
@@ -99,8 +99,8 @@ def test_unhandled_error_maps_to_500(client, monkeypatch):
     assert r.status_code == 500
     assert r.json() == {
         "code": "internal_error",
-        "message": "internal server error",
-        "detail": None,
+        "msg": "internal server error",
+        "data": None,
     }
 
 

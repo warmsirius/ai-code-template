@@ -68,7 +68,7 @@
 ## 日常约定
 
 - **错误**：业务校验失败抛 `AppError`（`core/errors.py`），子类覆写
-  `status_code` / `code` 表达语义；处理器统一转 `{"code", "message", "detail"}`。
+  `status_code` / `code` 表达语义；处理器统一转 `{"code", "msg", "data"}`。
   业务代码不要直接用 HTTPException
 - **日志**：`logging.getLogger(__name__)` 即可，自动带 req_id 落
   `logs/yyyy-mm-dd.log`（保留 14 天）；排查单个请求拿响应头 `X-Request-ID`

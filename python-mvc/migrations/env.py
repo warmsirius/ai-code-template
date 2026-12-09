@@ -1,16 +1,18 @@
-"""Alembic 环境：连接串取 APP_DATABASE_URL，元数据接入点见 TODO。"""
+"""Alembic 环境：连接串沿用应用配置（环境变量 > .env > yaml > 默认值）。"""
 
-import os
 
 from alembic import context
 from sqlalchemy import engine_from_config
 
 # 导入 models 包完成全部 ORM 模型注册；新增模型后确认可被此 import 触达
 from models import Base
+from core.config import get_settings
 
 config = context.config
-if app_db_url := os.environ.get("APP_DATABASE_URL"):
-    config.set_main_option("sqlalchemy.url", app_db_url)
+# 连接串与运行时同一优先级链：真实环境变量 > .env > yaml > 默认值（%% 转义 % 字符）
+config.set_main_option(
+    "sqlalchemy.url", get_settings().database_url.replace("%", "%%")
+)
 
 target_metadata = Base.metadata
 

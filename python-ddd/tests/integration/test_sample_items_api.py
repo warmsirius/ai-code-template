@@ -112,3 +112,27 @@ def test_request_logging_adds_request_id(client, caplog):
     assert "status=200" in caplog.text
     # req_id 已贯穿到该请求的所有日志记录
     assert any(getattr(rec, "req_id", None) == req_id for rec in caplog.records)
+
+
+def test_cors_allows_local_frontend(client):
+    headers = {"Origin": "http://localhost:3000"}
+    r = client.options(
+        f"/{PROJECT}/sample-items",
+        headers={**headers, "Access-Control-Request-Method": "POST"},
+    )
+    assert r.status_code == 200
+    assert r.headers["access-control-allow-origin"] == "http://localhost:3000"
+    r = client.get(f"/{PROJECT}/sample-items", headers=headers)
+    assert r.headers["access-control-allow-origin"] == "http://localhost:3000"
+
+
+def test_cors_rejects_unknown_origin(client):
+    r = client.options(
+        f"/{PROJECT}/sample-items",
+        headers={
+            "Origin": "http://evil.example",
+            "Access-Control-Request-Method": "POST",
+        },
+    )
+    assert r.status_code == 400
+    assert "access-control-allow-origin" not in r.headers

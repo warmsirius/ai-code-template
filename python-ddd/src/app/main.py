@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from typing import Annotated
 
 from fastapi import Depends, FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -56,6 +57,14 @@ def create_app() -> FastAPI:
 
     app = FastAPI(title=settings.project_name, debug=settings.debug, lifespan=lifespan)
     app.add_middleware(RequestLoggingMiddleware)
+    # CORS 最后注册 = 最外层：预检请求不进内部中间件；生产来源走环境变量注入
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_origins,
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
     register_error_handlers(app)
     app.include_router(make_health_router(engine), prefix=f"/{settings.project_name}")
     app.include_router(

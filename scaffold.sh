@@ -26,7 +26,8 @@ ROOT="$(cd "$(dirname "$0")" && pwd)"
 # ① 复制模板（排除本机验证残留，.env 不进新项目）
 rsync -a \
   --exclude '.venv' --exclude '.env' --exclude '__pycache__' \
-  --exclude '.pytest_cache' --exclude 'dist' \
+  --exclude '.pytest_cache' --exclude '.mypy_cache' --exclude '.ruff_cache' \
+  --exclude '.coverage' --exclude 'dist' --exclude 'logs' \
   "$ROOT/$TEMPLATE/" "$DEST/"
 
 # ② 平铺 shared/（Makefile 已在模板根，随 ① 复制；注意隐藏文件 .gitignore）
@@ -34,10 +35,13 @@ cp -R "$ROOT/shared/docs" "$DEST/docs"
 cp -R "$ROOT/shared/deploy" "$DEST/deploy"
 cp "$ROOT/shared/.gitignore" "$DEST/.gitignore"
 
-# ③ 改写项目身份（pyproject / .env.example）
+# ③ 改写项目身份（pyproject / .env.example / config.py 默认值）
 perl -pi -e "s/^name = \"app-(?:mvc|ddd)\"/name = \"$NAME\"/" "$DEST/pyproject.toml"
 perl -pi -e "s/^description = .*/description = \"${NAME}（由 ai-code-template 生成）\"/" "$DEST/pyproject.toml"
 perl -pi -e "s/^PROJECT_NAME=.*/PROJECT_NAME=$NAME/" "$DEST/.env.example"
+CONFIG_PY="$DEST/src/core/config.py"
+[[ -f "$CONFIG_PY" ]] || CONFIG_PY="$DEST/src/shared/config.py"
+perl -pi -e "s/default=\"app-(?:mvc|ddd)\"/default=\"$NAME\"/" "$CONFIG_PY"
 
 # ④ 生成项目的 README
 cat > "$DEST/README.md" <<EOF

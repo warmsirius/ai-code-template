@@ -17,10 +17,12 @@
 dev ──①──> test ──②──> staging ──③──> prod
 ```
 
-- **① dev → test**：`make lint && make test && make build` 全绿，方可合并主干
+- **① dev → test**：`make lint && make test && make build && make migration-check` 全绿，
+  方可合并主干（migration-check 保证模型改动已生成迁移，漂移进不了 test 环境）
 - **② test → staging**：`make integration && make audit` 通过 + QA 签字
 - **③ staging → prod**：`make e2e` + `docs/release-checklist.md` 逐项通过；
-  部署顺序固定为 **`make migrate` → 验证 `/readyz` → 失败即 `make migrate-rollback`**
+  部署顺序固定为 **`make migrate-prod` → 验证 `/{项目名}/readyz` → 失败即
+  `make migrate-prod-rollback`**
 
 ## 数据库版本线
 

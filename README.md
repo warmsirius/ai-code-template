@@ -47,9 +47,9 @@ dev ──①──> test ──②──> staging ──③──> prod
 
 | 门禁 | 命令 | 放行条件 |
 |------|------|---------|
-| ① dev→test | `make lint && make test && make build` | 全绿方可合并主干 |
+| ① dev→test | `make lint && make test && make build && make migration-check` | 全绿方可合并主干 |
 | ② test→staging | `make integration && make audit` | 通过 + QA 签字 |
-| ③ staging→prod | `make e2e` + 检查单 + `make migrate` → 验证 `/readyz` | 失败即 `make migrate-rollback` |
+| ③ staging→prod | `make e2e` + 检查单 + `make migrate-prod` → 验证 `/{项目名}/readyz` | 失败即 `make migrate-prod-rollback` |
 
 规则细节见 `docs/promotion.md`。两条红线：**禁止应用启动时自动迁移**；**密钥不入仓**。
 
@@ -82,4 +82,5 @@ dev ──①──> test ──②──> staging ──③──> prod
 | `make integration` / `make e2e` | 门禁②③测试 |
 | `make audit` | 依赖漏洞扫描 |
 | `make build` | 构建发布件 |
-| `make migrate` / `make migrate-rollback` | 执行 / 回滚迁移（发布人显式执行） |
+| `make migrate` / `make migrate-rollback` | dev/test 线执行 / 回滚迁移 |
+| `make migrate-prod` / `make migrate-prod-rollback` | 发布线执行 / 回滚（发布人显式执行） |

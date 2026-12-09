@@ -2,7 +2,7 @@
 # 前提：已安装 uv（https://docs.astral.sh/uv/）
 
 .PHONY: dev lint test integration e2e audit build deploy db-up db-down db-reset \
-	migrate migrate-rollback migration migrate-prod migrate-prod-rollback migration-prod db-diff
+	migrate migrate-rollback migration migration-check migrate-prod migrate-prod-rollback migration-prod db-diff
 
 dev:              ## 本地启动（热重载）
 	uv run uvicorn --app-dir src app.main:app --reload
@@ -24,6 +24,10 @@ migrate-rollback: ## dev/test 线回滚一步
 
 migration:        ## dev/test 线自动生成迁移：make migration m="add x to y"
 	uv run alembic revision --autogenerate -m "$(m)"
+
+migration-check: ## 门禁① 迁移一致性：先应用迁移到 head，再校验模型与迁移无漂移（前置 make db-up）
+	uv run alembic upgrade head
+	uv run alembic check
 
 migrate-prod:     ## 发布线（staging/prod）：执行迁移，由发布人显式执行，禁止应用启动时自动迁移
 	uv run alembic -n alembic_prod upgrade head

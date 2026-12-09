@@ -19,9 +19,6 @@ from interfaces.request_logging import RequestLoggingMiddleware
 from shared.config import get_settings
 from shared.logs import setup_logging
 
-# 与 make dev / uvicorn 默认端口一致；改端口时同步 Makefile
-DOCS_PORT = 8000
-
 logger = logging.getLogger(__name__)
 
 
@@ -34,8 +31,9 @@ def create_app() -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
-        docs_url = f"http://127.0.0.1:{DOCS_PORT}/docs"
-        logger.info("%s API 文档: %s", settings.project_name, docs_url)
+        # 应用进程拿不到 uvicorn 实际监听端口，只打相对路径避免误导
+        # （make dev 默认地址即 http://127.0.0.1:8000/docs）
+        logger.info("%s API 文档: /docs", settings.project_name)
         yield
 
     def get_db() -> Iterator[Session]:

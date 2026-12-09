@@ -56,7 +56,7 @@ cat > "$DEST/README.md" <<EOF
     cp .env.example .env
     uv sync
     make db-up      # 一键起本地 PostgreSQL（compose.yaml；本机已装 PG 可跳过）
-    make migrate    # 建表
+    make migrate    # dev/test 线迁移建表（migrations/dev）
     make dev
 
 ## 规则文档

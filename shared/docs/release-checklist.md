@@ -16,7 +16,9 @@
 
 ## 数据库变更
 - [ ] 迁移脚本已通过 review
-- [ ] 回滚脚本可用且已演练
+- [ ] `make db-diff` 双线结构核对通过（dev/test 线与 staging 一致）
+- [ ] 迁移已在 staging 执行并验证（prod 只应用同一 commit 的文件）
+- [ ] 回滚脚本可用且已演练（`make migrate-prod-rollback`）
 
 ## 可观测性就绪
 - [ ] 健康检查接口可用

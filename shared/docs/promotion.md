@@ -24,8 +24,14 @@ dev ──①──> test ──②──> staging ──③──> prod
 
 ## 数据库版本线
 
-- 四环境共用同一份迁移脚本（`migrations/`），靠迁移工具的版本表各自记录进度，只向前补齐
-- prod 只执行 staging 验证过的**同一 commit** 的迁移
+- **双线维护**：`migrations/dev/`（dev/test 线，开发者高频迭代，历史可重写整理）与
+  `migrations/prod/`（staging/prod 发布线，只进验证过的迁移），各自独立演进
+- dev/test 改表结构：`make migration m="add remark to orders"` 生成 →
+  `make migrate` 应用（保数据 ALTER），测试数据不受影响
+- 发布：部署到 staging 后执行 `make migrate-prod`（发布人显式执行），prod 只应用
+  staging 验证过的**同一 commit** 的发布线文件
+- 两线结构核对：`make db-diff`（A=dev/test 线库，B=staging 库）逐表逐列比对，
+  有差异即退出码 1，作为并入发布线的检查项
 - 红线：**禁止应用启动时自动迁移**，迁移一律由发布人/流水线显式执行
 
 ## 配置读取

@@ -33,7 +33,7 @@ cd my-service
 cp .env.example .env
 uv sync
 make db-up                              # 一键起本地 PostgreSQL（本机已装可跳过）
-make migrate
+make migrate                           # dev/test 线迁移建表（migrations/dev）
 make dev
 ```
 

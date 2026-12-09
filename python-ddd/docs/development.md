@@ -7,7 +7,7 @@
     cp .env.example .env
     uv sync
     make db-up      # 一键起本地 PostgreSQL（compose.yaml；本机已装 PG 则改 .env 连接串）
-    make migrate
+    make migrate    # dev/test 线迁移（migrations/dev）建表
     make dev        # API 文档 http://127.0.0.1:8000/docs
 
 ## 分层职责（依赖单向向内：interfaces → application → domain）
@@ -24,10 +24,18 @@
 以内置 sample-items 切片为参照（全链 sample 前缀，可整组删除）：
 
 1. **建模型**：照 `infrastructure/persistence/sample_item_model.py` 写表模型
-2. **生成迁移并执行**（连接串与运行时同一条优先级链，`.env` 直接生效）：
+2. **改表结构走 dev/test 线迁移**（保数据 ALTER，测试数据不丢）：
 
-       uv run alembic revision --autogenerate -m "create orders"
-       make migrate
+       make migration m="add remark to orders"   # 生成（migrations/dev/）
+       make migrate                              # 应用
+
+   功能完成、准备进发布线时，把同样的变更生成到发布线并核对：
+
+       APP_DATABASE_URL=<staging 同构库> make migration-prod m="add remark to orders"
+       make db-diff                              # 双线库结构必须一致（差异即失败）
+
+   发布流程：部署 staging → `make migrate-prod`（发布人显式执行）→ prod 应用
+   同一 commit 的文件（详见 promotion.md 数据库版本线）。
 
 3. **写业务**：domain 实体 → repository 接口 → use case → ORM/仓储实现 →
    interfaces 路由工厂 → 组合根 `main.py` 装配
@@ -61,9 +69,8 @@
 ## 删除示例
 
 最好在写第一个功能之前删；若已产生自己的后续迁移，保留 `0001` 迁移文件、
-只删代码即可（闲置表无害）。删除前回滚示例表：
-
-    make migrate-rollback
+只删代码即可（闲置表无害）。删除前清掉示例表：本地 `make migrate-rollback`（dev/test 线）；
+staging 已执行过发布线迁移则 `make migrate-prod-rollback`。
 
 删除这九个文件：`src/domain/entities/sample_item.py`、
 `src/domain/repositories/sample_item_repository.py`、

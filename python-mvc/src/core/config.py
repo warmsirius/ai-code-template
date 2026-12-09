@@ -38,6 +38,10 @@ class Settings(BaseSettings):
     debug: bool = False
     log_level: str = "INFO"
     database_url: str = "postgresql+psycopg://localhost:5432/app_dev"
+    # 跨域来源（3000: Next/CRA，5173: Vite）；环境变量用 JSON 数组覆盖
+    cors_origins: list[str] = Field(
+        default_factory=lambda: ["http://localhost:3000", "http://localhost:5173"]
+    )
 
     @classmethod
     def settings_customise_sources(
